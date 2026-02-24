@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>anjneya Store</title>
+    <style>
+        body {
+            font-family: Arial;
+            background:#f4f4f4;
+            text-align:center;
+        }
+        header {
+            background:black;
+            color:white;
+            padding:15px;
+        }
+        .product {
+            background:white;
+            padding:15px;
+            margin:20px;
+            display:inline-block;
+            border-radius:10px;
+            box-shadow:0 0 10px gray;
+            width:220px;
+        }
+        .product img {
+            width:200px;
+            height:150px;
+            object-fit:cover;
+            border-radius:10px;
+        }
+        button {
+            background:green;
+            color:white;
+            padding:8px;
+            border:none;
+            cursor:pointer;
+            margin-top:10px;
+        }
+        #cart {
+            margin:20px;
+            padding:15px;
+            background:white;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Welcome to ஆஞ்சநேயா ஸ்டோர்</h1>
+</header>
+
+<div class="product">
+    <img src="/Users/kantharubankavijalan/Desktop/photo/download.jpeg">
+    <h3>Sugar 1kg</h3>
+    <p>Rs. 250</p>
+    <button onclick="addToCart('Sugar 1kg',250)">Add to Cart</button>
+</div>
+
+<div class="product">
+    <img src="/Users/kantharubankavijalan/Desktop/photo/download (1).jpeg">
+    <h3>Tin Fish</h3>
+    <p>Rs. 450</p>
+    <button onclick="addToCart('Tin Fish',450)">Add to Cart</button>
+</div>
+
+<div class="product">
+    <img src="/Users/kantharubankavijalan/Desktop/photo/download (2).jpeg">
+    <h3>Yogurt</h3>
+    <p>Rs. 120</p>
+    <button onclick="addToCart('Yogurt',120)">Add to Cart</button>
+</div>
+
+<div class="product">
+    <img src="/Users/kantharubankavijalan/Desktop/photo/download (3).jpeg">
+    <h3>Fruit Juice</h3>
+    <p>Rs. 120</p>
+    <button onclick="addToCart('Fruit Juice',300)">Add to Cart</button>
+</div>
+
+<div class="product">
+    <img src="/Users/kantharubankavijalan/Desktop/photo/download (5).jpeg">
+    <h3>spinner</h3>
+    <p>Rs. 300</p>
+    <button onclick="addToCart('Fruit Juice',300)">Add to Cart</button>
+</div>
+
+<div class="product">
+    <img src="/Users/kantharubankavijalan/Desktop/photo/download (4).jpeg">
+    <h3>chochlate </h3>
+    <p>Rs. 30</p>
+    <button onclick="addToCart('Fruit Juice',300)">Add to Cart</button>
+</div>
+
+<div class="product">
+    <img src="/Users/kantharubankavijalan/Desktop/photo/download (6).jpeg">
+    <h3>sun crush</h3>
+    <p>Rs. 150</p>
+    <button onclick="addToCart('Fruit Juice',300)">Add to Cart</button>
+</div>
+
+<div class="product">
+    <img src="/Users/kantharubankavijalan/Desktop/photo/download (6).jpeg">
+    <h3>sun crush</h3>
+    <p>Rs. 150</p>
+    <button onclick="addToCart('Fruit Juice',300)">Add to Cart</button>
+</div>
+
+<div class="product">
+    <img src="/Users/kantharubankavijalan/Desktop/photo/download (6).jpeg">
+    <h3>sun crush</h3>
+    <p>Rs. 150</p>
+    <button onclick="addToCart('Fruit Juice',300)">Add to Cart</button>
+</div>
+
+<div class="product">
+    <img src="/Users/kantharubankavijalan/Desktop/photo/download (6).jpeg">
+    <h3>sun crush</h3>
+    <p>Rs. 150</p>
+    <button onclick="addToCart('Fruit Juice',300)">Add to Cart</button>
+</div>
+
+<div class="product">
+    <img src="/Users/kantharubankavijalan/Desktop/photo/download (6).jpeg">
+    <h3>sun crush</h3>
+    <p>Rs. 150</p>
+    <button onclick="addToCart('Fruit Juice',300)">Add to Cart</button>
+</div>
+
+<div class="product">
+    <img src="/Users/kantharubankavijalan/Desktop/photo/download (6).jpeg">
+    <h3>sun crush</h3>
+    <p>Rs. 150</p>
+    <button onclick="addToCart('Fruit Juice',300)">Add to Cart</button>
+</div>
+
+<div class="product">
+    <img src="/Users/kantharubankavijalan/Desktop/photo/download (7).jpeg">
+    <h3>cake 1kg</h3>
+    <p>Rs. 800</p>
+    <button onclick="addToCart('Fruit Juice',300)">Add to Cart</button>
+</div>
+
+<div class="product">
+    <img src="/Users/kantharubankavijalan/Desktop/photo/download (7).jpeg">
+    <h3>cake 1kg</h3>
+    <p>Rs. 800</p>
+    <button onclick="addToCart('Fruit Juice',300)">Add to Cart</button>
+</div>
+
+<div class="product">
+    <img src="/Users/kantharubankavijalan/Desktop/photo/download (7).jpeg">
+    <h3>cake 1kg</h3>
+    <p>Rs. 800</p>
+    <button onclick="addToCart('Fruit Juice',300)">Add to Cart</button>
+</div>
+
+<div class="product">
+    <img src="/Users/kantharubankavijalan/Desktop/photo/download (7).jpeg">
+    <h3>cake 1kg</h3>
+    <p>Rs. 800</p>
+    <button onclick="addToCart('Fruit Juice',300)">Add to Cart</button>
+</div>
+<div id="cart">
+    <h2>Cart</h2>
+    <p id="cartItems">No items</p>
+    <h3 id="total">Total: Rs. 0</h3>
+    <button onclick="sendWhatsApp()">Order via WhatsApp</button>
+</div>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(name, price) {
+    cart.push(name + " - Rs." + price);
+    total += price;
+
+    document.getElementById("cartItems").innerHTML = cart.join("<br>");
+    document.getElementById("total").innerHTML = "Total: Rs. " + total;
+}
+
+function sendWhatsApp() {
+    let phone = "0779052057"; // Replace with your number
+    let message = "Hello, I want to order:\n\n" + cart.join("\n") + "\n\nTotal: Rs." + total;
+    let url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
